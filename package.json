@@ -1,0 +1,12 @@
+{
+  "name": "labyrinth-cloud-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Headless Playwright bot for Constellation of the Labyrinth (labyrinth.gt.tc)",
+  "scripts": {
+    "start": "node bot.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
