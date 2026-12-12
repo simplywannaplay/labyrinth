@@ -1,0 +1,42 @@
+name: Labyrinth Auto-Play Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_minutes:
+        description: 'Durasi main per sesi (menit)'
+        required: false
+        default: '25'
+  schedule:
+    # Berjalan otomatis setiap 2 jam
+    - cron: '0 */2 * * *'
+
+jobs:
+  play-labyrinth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies & Chromium
+        run: |
+          npm install
+          npx playwright install chromium
+
+      - name: Run Labyrinth Bot
+        env:
+          LABYRINTH_EMAIL: ${{ secrets.LABYRINTH_EMAIL }}
+          LABYRINTH_PASS: ${{ secrets.LABYRINTH_PASS }}
+          BOT_DURATION_MINUTES: ${{ github.event.inputs.duration_minutes || '25' }}
+          HP_RETREAT_PCT: '25'
+          HP_DEFENSIVE_PCT: '50'
+          DEFAULT_STRATEGY: 'Aggressive'
+          RIVAL_DECISION: 'SPARE'
+        run: npm start
